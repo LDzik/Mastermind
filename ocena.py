@@ -1,12 +1,25 @@
-list = [1, 2, 3, 4, 5]
-ltest = [3, 1, 6, 4, 9]
+# tlist = [1, 2, 3, 4, 5]
+# ilist = [1, 2, 3, 4, 4]
 
-for i in range(len(ltest)):
-  x = ltest[i]
-  try:
-    if list.index(x) == i:
-      print(1)
+
+def check(secret, guess):
+  """
+  secret - lista do porównania
+  guess - wpisana przez użytkownika
+  
+  zwraca listę zawierającą: 
+  1 - liczba na poprawnym miejscu
+  -1 - liczba na niepoprawnym miejscu
+  0 - nie ma tej liczby
+  """
+  result = []
+  for i in range(len(guess)):
+    if secret[i] == guess[i]:
+      result.append(1)
+    elif guess[i] in secret:
+      result.append(-1)
     else:
-      print(-1)
-  except ValueError:
-    print(0)
+      result.append(0)
+  return result
+
+# print(sprawdz(tlist, ilist))

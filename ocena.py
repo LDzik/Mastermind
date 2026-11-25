@@ -1,6 +1,3 @@
-# tlist = [1, 2, 3, 4, 5]
-# ilist = [1, 2, 3, 4, 4]
-
 def check_guess(secret, guess):
   """
   secret - lista do porównania
@@ -13,17 +10,21 @@ def check_guess(secret, guess):
   """
   result = []
   counter = count(secret)
-  
+
   for i in range(len(guess)):
     x = guess[i]
-    if secret[i] == x and counter[x] > 0:
+    if secret[i] == x:
       result.append(1)
-      counter[x] -= 1
-    elif x in secret and counter[x] > 0:
-      result.append(-1)
       counter[x] -= 1
     else:
       result.append(0)
+  
+  for i in range(len(guess)):
+    x = guess[i]
+    if x in secret and counter[x] > 0 and result[i] == 0:
+      result[i] = -1
+      counter[x] -= 1
+
   return result
 
 def count(secret):
@@ -34,5 +35,3 @@ def count(secret):
     else:
       counter[x] = 1
   return counter
-
-# print(sprawdz(tlist, ilist))

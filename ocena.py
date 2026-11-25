@@ -1,8 +1,7 @@
 # tlist = [1, 2, 3, 4, 5]
 # ilist = [1, 2, 3, 4, 4]
 
-
-def check(secret, guess):
+def check_guess(secret, guess):
   """
   secret - lista do porównania
   guess - wpisana przez użytkownika
@@ -13,11 +12,16 @@ def check(secret, guess):
   0 - nie ma tej liczby
   """
   result = []
+  counter = count(secret)
+  
   for i in range(len(guess)):
-    if secret[i] == guess[i]:
+    x = guess[i]
+    if secret[i] == x and counter[x] > 0:
       result.append(1)
-    elif guess[i] in secret:
+      counter[x] -= 1
+    elif x in secret and counter[x] > 0:
       result.append(-1)
+      counter[x] -= 1
     else:
       result.append(0)
   return result

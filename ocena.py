@@ -22,4 +22,13 @@ def check(secret, guess):
       result.append(0)
   return result
 
+def count(secret):
+  counter = {}
+  for x in secret:
+    if x in counter:
+      counter[x] += 1
+    else:
+      counter[x] = 1
+  return counter
+
 # print(sprawdz(tlist, ilist))

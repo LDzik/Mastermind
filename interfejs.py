@@ -17,11 +17,18 @@ def proba(n):
                 lista.append(int(x[i]))
             return lista
 
-def wys_wynik(wynik, proby, status, losowy=None):
-    print(f"Proba nr: {proby}")
-    print(f"Wynik porownania: {wynik}")
-    print(f"Na dobrej pozycji: {wynik.count(1)}")
-    print(f"Na zlej pozycji: {wynik.count(-1)}")
+def wys_wynik(wynik, proby):
+    znaki = ""
+    for i in range(len(wynik)):
+        if wynik[i] == 1:
+            znaki += "+"
+        elif wynik[i] == -1:
+            znaki += "-"
+        else:
+            znaki += "0"
+    print(f"Proba nr {proby}: {znaki} ('+' dobra pozycja, '-' zla pozycja, '0' brak cyfry)")
+
+def wys_status(status, proby, losowy=None):
     if status == 'wygrana':
         print(f"Wygrana! Odgadniete w {proby} probie.")
     elif status == 'przegrana':

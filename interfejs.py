@@ -1,13 +1,14 @@
-
-lista = []
-for i in range(5):
-    x =  int(input('Podaj cyfre: '))
-    if x < 0 or x > 9:
-      print('Wprowadzono nieprawidlowe dane.')
-      break
-    else:
-      lista.append(x)
-else:
-      print(lista)
+n = int(input('Podaj ile ma byc cyfr: '))
+def proba():
+    while True:
+        x = input(f"Podaj {n} cyfr: ").strip()
+        if len(x) != n or not x.isdigit():
+            print('Wprowadzono nieprawidlowe dane.')
+        else:
+            lista = []
+            for i in range(n):
+                lista.append(int(x[i]))
+            return lista
+print(proba())
 
   

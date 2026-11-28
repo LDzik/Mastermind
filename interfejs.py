@@ -32,6 +32,9 @@ def wys_status(status, proby, losowy=None):
     if status == 'wygrana':
         print(f"Wygrana! Odgadniete w {proby} probie.")
     elif status == 'przegrana':
-        print(f"Przegrana! Szukany kod to: {losowy}")
+        kod = ""
+        for x in losowy:
+            kod += str(x)
+        print(f"Przegrana! Szukany kod to: {kod}")
 
   

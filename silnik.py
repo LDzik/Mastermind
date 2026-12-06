@@ -1,5 +1,6 @@
 import random
 import ocena
+import interfejs
 
 
 def generowanie_losowego_kodu(n):
@@ -11,16 +12,15 @@ def generowanie_losowego_kodu(n):
 
 
 def main():
-  kod = generowanie_losowego_kodu(5)
-  #próbny m:
-  m = 5
+  n = interfejs.ilosc()
+  kod = generowanie_losowego_kodu(n)
+  m = 5 #ustalona liczba podejść
   #Pętla z ilością podejść:
   for i in range(m):
-    print("Próba", i + 1, "z", m)
-    losowa_lista = [1, 2, 3, 4, 5]
+    proba_gracza = interfejs_proba(n)
 
     wynik = ocena.check_guess(kod , losowa_lista)
-    print(wynik)
+    interfejs.wys_wynik(wynik, i+1)
 
     if kod == losowa_lista: #jeśli gracz odgadł
       print("Brawo! Odgadłeś kod!")

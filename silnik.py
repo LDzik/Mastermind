@@ -17,16 +17,16 @@ def main():
   m = 5 #ustalona liczba podejść
   #Pętla z ilością podejść:
   for i in range(m):
-    proba_gracza = interfejs_proba(n)
+    proba_gracza = interfejs.proba(n)
 
-    wynik = ocena.check_guess(kod , losowa_lista)
+    wynik = ocena.check_guess(kod , proba_gracza)
     interfejs.wys_wynik(wynik, i+1)
 
-    if kod == losowa_lista: #jeśli gracz odgadł
-      print("Brawo! Odgadłeś kod!")
+    if kod == proba_gracza: #jeśli gracz odgadł
+      interfejs.wys_status('wygrana', i+1)
       break
   else:
-    print("Przegrałeś :(. Kod to: ", kod)
+    interfejs.wys_status('przegrana', m, kod)
 
 main()
 
